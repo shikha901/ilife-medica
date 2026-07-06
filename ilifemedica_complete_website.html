@@ -1,0 +1,621 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes float2{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes float3{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:.4;transform:scale(1)}50%{opacity:.9;transform:scale(1.1)}}
+@keyframes scanline{0%{top:0}100%{top:100%}}
+@keyframes glow{0%,100%{box-shadow:0 0 18px rgba(79,195,247,.25)}50%{box-shadow:0 0 36px rgba(79,195,247,.55)}}
+body{font-family:var(--font-sans)}
+.site{border-radius:14px;overflow:hidden;border:.5px solid rgba(79,195,247,.15)}
+
+/* ── NAV ── */
+.nav{background:#050F1E;padding:0 28px;display:flex;align-items:center;justify-content:space-between;height:54px;border-bottom:.5px solid rgba(79,195,247,.12);position:relative;z-index:200}
+.logo{font-size:17px;font-weight:500;color:#fff}.logo span{color:#4FC3F7}
+.nav-links{display:flex;gap:18px;align-items:center}
+.nav-links a{font-size:11px;color:rgba(255,255,255,.6);text-decoration:none;text-transform:uppercase;letter-spacing:.5px;cursor:pointer}
+.nav-links a:hover{color:#fff}
+.products-nav{position:relative}
+.products-btn{display:flex;align-items:center;gap:4px;font-size:11px;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.5px;cursor:pointer;padding:4px 0;background:none;border:none;transition:color .2s}
+.products-btn:hover,.products-btn.pactive{color:#4FC3F7}
+.products-btn i.caret{font-size:11px;transition:transform .25s}
+.products-btn.pactive i.caret{transform:rotate(180deg)}
+.nav-cta{background:#4FC3F7;color:#050F1E;padding:6px 14px;border-radius:20px;font-size:11px;font-weight:500;border:none;cursor:pointer}
+
+/* ── DROPDOWN ── */
+.dropdown{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%) translateY(-6px);background:#fff;border:.5px solid var(--color-border-tertiary);border-radius:12px;min-width:290px;box-shadow:0 8px 32px rgba(0,0,0,.13);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:300;overflow:hidden}
+.dropdown.dopen{opacity:1;pointer-events:all;transform:translateX(-50%) translateY(0)}
+.dd-header{background:#F4F9FF;padding:9px 16px;font-size:10px;font-weight:500;color:#6B7A8D;text-transform:uppercase;letter-spacing:.8px;border-bottom:.5px solid var(--color-border-tertiary)}
+.dd-item{display:flex;align-items:center;gap:11px;padding:10px 16px;cursor:pointer;border-bottom:.5px solid var(--color-border-tertiary);transition:background .15s}
+.dd-item:last-child{border-bottom:none}
+.dd-item:hover{background:#F4F9FF}
+.dd-item.dactive{background:#EBF5FF}
+.ddi-icon{width:30px;height:30px;border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px}
+.ddi-name{font-size:12px;font-weight:500;color:#0A2647}
+.ddi-sub{font-size:10px;color:#8A96A3;margin-top:1px}
+.dd-arrow{margin-left:auto;font-size:13px;color:#CBD5E0}
+.dd-item:hover .dd-arrow,.dd-item.dactive .dd-arrow{color:#4FC3F7}
+
+/* ── HERO ── */
+.hero{background:#050F1E;min-height:310px;position:relative;overflow:hidden;display:flex;align-items:center;padding:32px 28px;gap:16px}
+.hero-bg-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(79,195,247,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(79,195,247,.04) 1px,transparent 1px);background-size:38px 38px}
+.hero-glow{position:absolute;border-radius:50%;pointer-events:none}
+.hero-left{flex:1;z-index:2;animation:fadeUp .8s ease both}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(79,195,247,.1);border:.5px solid rgba(79,195,247,.35);color:#4FC3F7;font-size:10px;padding:5px 12px;border-radius:20px;margin-bottom:14px;text-transform:uppercase;letter-spacing:.8px}
+.bdot{width:6px;height:6px;border-radius:50%;background:#4FC3F7;animation:pulse 2s ease-in-out infinite}
+.hero h1{font-size:24px;font-weight:500;color:#fff;line-height:1.3;margin-bottom:10px}
+.hero h1 span{color:#4FC3F7}
+.hero-desc{font-size:12px;color:rgba(255,255,255,.6);line-height:1.7;margin-bottom:18px;max-width:320px}
+.hero-btns{display:flex;gap:10px;margin-bottom:24px}
+.btn-p{background:#4FC3F7;color:#050F1E;padding:9px 16px;border-radius:7px;font-size:12px;font-weight:500;border:none;cursor:pointer;display:flex;align-items:center;gap:5px}
+.btn-s{background:transparent;color:#fff;padding:9px 16px;border-radius:7px;font-size:12px;border:.5px solid rgba(255,255,255,.25);cursor:pointer;display:flex;align-items:center;gap:5px}
+.stats-row{display:flex;gap:18px}
+.stat-item .snum{font-size:20px;font-weight:500;color:#4FC3F7}
+.stat-item .slbl{font-size:10px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.5px;margin-top:1px}
+.sdiv{border-left:.5px solid rgba(79,195,247,.2);padding-left:18px}
+.hero-right{width:250px;height:265px;position:relative;z-index:2;flex-shrink:0}
+.hero-canvas{position:absolute;inset:0}
+.pcards{position:absolute;top:0;right:0;bottom:0;width:105px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.pc{background:rgba(255,255,255,.04);border:.5px solid rgba(79,195,247,.2);border-radius:10px;padding:8px 10px;position:relative;overflow:hidden}
+.pc::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(79,195,247,.5),transparent)}
+.pc:nth-child(1){animation:float 4s ease-in-out infinite}
+.pc:nth-child(2){animation:float2 5s ease-in-out infinite .6s}
+.pc:nth-child(3){animation:float3 3.5s ease-in-out infinite 1.2s}
+.pc-ico{width:26px;height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;margin-bottom:4px}
+.pc-ico.b{background:rgba(79,195,247,.15);border:.5px solid rgba(79,195,247,.3)}
+.pc-ico.g{background:rgba(100,220,130,.15);border:.5px solid rgba(100,220,130,.3)}
+.pc-ico.a{background:rgba(255,185,50,.15);border:.5px solid rgba(255,185,50,.3)}
+.pc-ttl{font-size:9px;font-weight:500;color:#fff;margin-bottom:1px}
+.pc-sub{font-size:8px;color:rgba(255,255,255,.38)}
+.pc-bar{height:2px;border-radius:2px;background:rgba(255,255,255,.07);margin-top:4px;overflow:hidden}
+.pc-fill{height:100%;border-radius:2px}
+.scan{position:absolute;left:0;right:0;height:1.5px;background:linear-gradient(90deg,transparent,rgba(79,195,247,.35),transparent);animation:scanline 3s linear infinite}
+
+/* ── TRUST BAR ── */
+.trust{background:#071828;border-top:.5px solid rgba(79,195,247,.1);padding:9px 28px;display:flex;gap:18px;align-items:center;font-size:10px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.5px;flex-wrap:wrap}
+.ti2{display:flex;align-items:center;gap:5px}
+.ti2 i{color:#4FC3F7;font-size:12px}
+.tdot{width:3px;height:3px;border-radius:50%;background:rgba(79,195,247,.25);flex-shrink:0}
+
+/* ── SECTION COMMONS ── */
+.sec{padding:28px 28px;background:#fff}
+.sec-alt{padding:28px 28px;background:#F4F9FF;border-top:.5px solid #E2EAF0;border-bottom:.5px solid #E2EAF0}
+.sec-tag{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#4FC3F7;font-weight:500;margin-bottom:3px}
+.sec-title{font-size:18px;font-weight:500;color:#0A2647}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:18px}
+.view-all{font-size:11px;color:#4FC3F7;text-decoration:none;display:flex;align-items:center;gap:3px;cursor:pointer}
+
+/* ── PRODUCTS SECTION ── */
+.prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.prod-card{border:.5px solid #E2EAF0;border-radius:10px;overflow:hidden;background:#fff;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.prod-card:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(0,0,0,.08)}
+.prod-img-box{height:76px;display:flex;align-items:center;justify-content:center;font-size:28px}
+.prod-img-box.bl{background:linear-gradient(135deg,#E8F4FD,#D0E8F8)}
+.prod-img-box.gn{background:linear-gradient(135deg,#E4F8ED,#C8F0DA)}
+.prod-img-box.am{background:linear-gradient(135deg,#FFF3E0,#FFE0B2)}
+.prod-img-box.pp{background:linear-gradient(135deg,#EEEDFE,#D8D5F8)}
+.prod-img-box.pk{background:linear-gradient(135deg,#FBEAF0,#F4C0D1)}
+.prod-img-box.rd{background:linear-gradient(135deg,#FCEBEB,#F7C1C1)}
+.prod-img-box img{height:60px;width:100%;object-fit:contain;padding:4px}
+.prod-info{padding:10px 12px}
+.prod-info h3{font-size:11px;font-weight:500;color:#0A2647;margin-bottom:3px}
+.prod-info p{font-size:10px;color:#6B7A8D;line-height:1.5}
+.prod-ptag{display:inline-block;margin-top:6px;font-size:9px;background:#EBF5FF;color:#0A2647;padding:2px 8px;border-radius:10px}
+
+/* ── WHY US ── */
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.why-card{background:#fff;border:.5px solid #E2EAF0;border-radius:10px;padding:14px 12px;text-align:center}
+.why-ico{width:36px;height:36px;background:linear-gradient(135deg,#E8F4FD,#D0E8F8);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;margin:0 auto 8px;color:#0A2647}
+.why-card h4{font-size:11px;font-weight:500;color:#0A2647;margin-bottom:4px}
+.why-card p{font-size:10px;color:#6B7A8D;line-height:1.5}
+
+/* ── CERT STRIP ── */
+.cert{background:#0A2647;padding:24px 28px;display:flex;align-items:center;gap:24px}
+.cert-txt h2{font-size:16px;font-weight:500;color:#fff;margin-bottom:6px}
+.cert-txt p{font-size:11px;color:rgba(255,255,255,.55);line-height:1.6;flex:1}
+.cert-badges{display:flex;gap:9px;flex-shrink:0}
+.cert-badge{background:rgba(255,255,255,.08);border:.5px solid rgba(255,255,255,.14);border-radius:8px;padding:8px 12px;text-align:center;color:#fff;font-size:10px}
+.cert-badge .ci{font-size:16px;margin-bottom:3px}
+.cert-badge .cn{font-weight:500;color:#4FC3F7;font-size:10px}
+
+/* ── TESTIMONIALS ── */
+.testi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px}
+.testi-card{border:.5px solid #E2EAF0;border-radius:10px;padding:14px;background:#FAFCFF}
+.stars{color:#F59E0B;font-size:11px;margin-bottom:6px}
+.testi-card p{font-size:11px;color:#4A5568;line-height:1.6;margin-bottom:10px;font-style:italic}
+.reviewer{display:flex;align-items:center;gap:7px}
+.avatar{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:500;color:#fff;background:#0A2647;flex-shrink:0}
+.rev-n{font-size:11px;font-weight:500;color:#0A2647}
+.rev-r{font-size:9px;color:#8A96A3}
+
+/* ── CTA BAND ── */
+.cta{background:linear-gradient(135deg,#0288D1,#4FC3F7);padding:22px 28px;display:flex;align-items:center;justify-content:space-between}
+.cta h2{font-size:16px;font-weight:500;color:#fff}
+.cta p{font-size:11px;color:rgba(255,255,255,.8);margin-top:3px}
+.btn-white{background:#fff;color:#0288D1;padding:9px 18px;border-radius:6px;font-size:11px;font-weight:500;border:none;cursor:pointer;white-space:nowrap}
+
+/* ── FOOTER ── */
+.footer{background:#071D38;padding:22px 28px 12px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:20px;padding-bottom:16px;border-bottom:.5px solid rgba(255,255,255,.07);margin-bottom:12px}
+.flogo{font-size:14px;font-weight:500;color:#fff;margin-bottom:6px}.flogo span{color:#4FC3F7}
+.fdesc{font-size:10px;color:rgba(255,255,255,.38);line-height:1.6}
+.footer h4{font-size:10px;font-weight:500;color:rgba(255,255,255,.65);margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px}
+.footer ul{list-style:none;display:flex;flex-direction:column;gap:5px}
+.footer ul li{font-size:10px;color:rgba(255,255,255,.35);cursor:pointer}
+.footer-btm{display:flex;justify-content:space-between;font-size:10px;color:rgba(255,255,255,.22)}
+.social{display:flex;gap:8px;margin-top:9px}
+.social i{font-size:13px;color:rgba(255,255,255,.32);cursor:pointer}
+
+/* ── PRODUCT DETAIL OVERLAY ── */
+.prod-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:500;align-items:flex-start;justify-content:center;padding:20px;overflow-y:auto}
+.prod-overlay.popen{display:flex}
+.prod-modal{background:#fff;border-radius:14px;width:100%;max-width:680px;overflow:hidden;position:relative;margin:auto}
+.modal-close{position:absolute;top:12px;right:12px;background:rgba(255,255,255,.15);border:none;border-radius:50%;width:28px;height:28px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff;z-index:10}
+.modal-close:hover{background:rgba(255,255,255,.25)}
+
+.prod-hero-m{background:#0A2647;padding:20px 22px;display:flex;align-items:center;gap:18px}
+.phtxt{flex:1}
+.ph-pill{display:inline-flex;align-items:center;gap:5px;background:rgba(79,195,247,.15);border:.5px solid rgba(79,195,247,.35);color:#4FC3F7;font-size:10px;padding:3px 10px;border-radius:20px;margin-bottom:8px;text-transform:uppercase;letter-spacing:.6px}
+.prod-hero-m h2{font-size:17px;font-weight:500;color:#fff;margin-bottom:5px;line-height:1.3}
+.prod-hero-m .pdesc{font-size:11px;color:rgba(255,255,255,.6);line-height:1.6;max-width:340px}
+.ph-img{width:140px;height:95px;border-radius:8px;overflow:hidden;border:.5px solid rgba(79,195,247,.2);background:#071D38;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ph-img img{width:100%;height:100%;object-fit:contain;padding:6px}
+
+.modal-body{padding:18px 22px}
+.mlabel{font-size:10px;font-weight:500;color:#4FC3F7;text-transform:uppercase;letter-spacing:.8px;margin-bottom:9px;display:flex;align-items:center;gap:6px}
+.mlabel::after{content:'';flex:1;height:.5px;background:var(--color-border-tertiary)}
+
+.gal{display:flex;gap:7px;margin-bottom:16px;overflow-x:auto;padding-bottom:3px}
+.gal img{width:72px;height:54px;border-radius:7px;object-fit:contain;background:#fff;padding:3px;border:.5px solid var(--color-border-tertiary);flex-shrink:0;cursor:pointer;transition:border-color .2s}
+.gal img:hover{border-color:#4FC3F7}
+
+.feat-g{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-bottom:16px}
+.fcard{background:#F8FBFF;border:.5px solid var(--color-border-tertiary);border-radius:8px;padding:10px;display:flex;gap:9px;align-items:flex-start}
+.fico{width:26px;height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}
+.fcard h4{font-size:10px;font-weight:500;color:#0A2647;margin-bottom:2px}
+.fcard p{font-size:9.5px;color:#6B7A8D;line-height:1.5}
+
+.stbl{width:100%;border-collapse:collapse;margin-bottom:16px;font-size:10.5px}
+.stbl th{background:#0A2647;color:#fff;padding:6px 9px;text-align:left;font-weight:500;font-size:10px}
+.stbl td{padding:5px 9px;border-bottom:.5px solid var(--color-border-tertiary);color:#374151}
+.stbl tr:hover td{background:#F4F9FF}
+.cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:4px;vertical-align:middle}
+
+.typ-g{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:16px}
+.tcard{background:#fff;border:.5px solid var(--color-border-tertiary);border-radius:8px;padding:9px 10px;text-align:center}
+.tcard img{width:100%;height:48px;object-fit:contain;margin-bottom:5px}
+.tc-n{font-size:10px;font-weight:500;color:#0A2647}
+.tc-r{font-size:9px;color:#8A96A3;margin-top:1px}
+
+.ben-g{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-bottom:16px}
+.ben{display:flex;align-items:flex-start;gap:6px;font-size:10.5px;color:#374151;line-height:1.5}
+.ben i{color:#4FC3F7;font-size:12px;flex-shrink:0;margin-top:1px}
+
+.enq-strip{background:#0A2647;border-radius:8px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.enq-strip strong{color:#fff;display:block;font-size:12px;margin-bottom:2px}
+.enq-strip p{font-size:10px;color:rgba(255,255,255,.6)}
+.enq-btns{display:flex;gap:7px;flex-shrink:0}
+.btn-enq{background:#4FC3F7;color:#050F1E;padding:6px 12px;border-radius:6px;font-size:10px;font-weight:500;border:none;cursor:pointer;display:flex;align-items:center;gap:4px}
+.btn-wa{background:rgba(255,255,255,.1);color:#fff;padding:6px 12px;border-radius:6px;font-size:10px;border:.5px solid rgba(255,255,255,.2);cursor:pointer;display:flex;align-items:center;gap:4px}
+</style>
+
+<div class="site" id="siteRoot">
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="logo">iLife <span>Medica</span></div>
+  <div class="nav-links">
+    <a>Home</a>
+    <a>Certifications</a>
+    <a>OEM</a>
+    <div class="products-nav" id="prodNav">
+      <button class="products-btn" id="prodBtn" onclick="toggleDd()">
+        Products <i class="ti ti-chevron-down caret" aria-hidden="true"></i>
+      </button>
+      <div class="dropdown" id="dropdown">
+        <div class="dd-header">Our Product Range</div>
+        <div class="dd-item" onclick="openProduct('ivc')">
+          <div class="ddi-icon" style="background:#EBF5FF"><i class="ti ti-vaccine" aria-hidden="true" style="color:#0A2647"></i></div>
+          <div><div class="ddi-name">IV Cannula</div><div class="ddi-sub">8 sizes · 14G–26G · Multiple variants</div></div>
+          <i class="ti ti-chevron-right dd-arrow" aria-hidden="true"></i>
+        </div>
+        <div class="dd-item" onclick="openProduct('stopcock')">
+          <div class="ddi-icon" style="background:#E4F8ED"><i class="ti ti-adjustments-horizontal" aria-hidden="true" style="color:#0A4A1E"></i></div>
+          <div><div class="ddi-name">Three Way Stop Cock</div><div class="ddi-sub">Blue · White · Red · Leak-proof body</div></div>
+          <i class="ti ti-chevron-right dd-arrow" aria-hidden="true"></i>
+        </div>
+        <div class="dd-item" onclick="openProduct('stopcockext')">
+          <div class="ddi-icon" style="background:#FFF3E0"><i class="ti ti-git-branch" aria-hidden="true" style="color:#7A3800"></i></div>
+          <div><div class="ddi-name">Stop Cock + Extension Tube</div><div class="ddi-sub">Kink-resistant PVC · Dual luer lock</div></div>
+          <i class="ti ti-chevron-right dd-arrow" aria-hidden="true"></i>
+        </div>
+        <div class="dd-item" onclick="openProduct('transfusion')">
+          <div class="ddi-icon" style="background:#FBEAF0"><i class="ti ti-droplet" aria-hidden="true" style="color:#7A1A3A"></i></div>
+          <div><div class="ddi-name">Transfusion Sets</div><div class="ddi-sub">IV Set · BT Set · Burette Set</div></div>
+          <i class="ti ti-chevron-right dd-arrow" aria-hidden="true"></i>
+        </div>
+        <div class="dd-item" onclick="openProduct('disposable')">
+          <div class="ddi-icon" style="background:#F0EEFF"><i class="ti ti-test-pipe" aria-hidden="true" style="color:#3C2A8A"></i></div>
+          <div><div class="ddi-name">Disposable Tubes</div><div class="ddi-sub">High chemical resistance · Sterile</div></div>
+          <i class="ti ti-chevron-right dd-arrow" aria-hidden="true"></i>
+        </div>
+        <div class="dd-item" onclick="openProduct('scalpel')">
+          <div class="ddi-icon" style="background:#FCEBEB"><i class="ti ti-cut" aria-hidden="true" style="color:#7A1A1A"></i></div>
+          <div><div class="ddi-name">Scalpel Blades</div><div class="ddi-sub">Surgical grade · Multiple sizes & shapes</div></div>
+          <i class="ti ti-chevron-right dd-arrow" aria-hidden="true"></i>
+        </div>
+      </div>
+    </div>
+    <a>Events</a>
+    <a>Blog</a>
+    <button class="nav-cta">Contact Us</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-glow" style="width:260px;height:260px;background:radial-gradient(circle,rgba(79,195,247,.09),transparent);top:-50px;right:80px;filter:blur(50px)"></div>
+  <div class="hero-glow" style="width:160px;height:160px;background:radial-gradient(circle,rgba(20,66,114,.35),transparent);bottom:-30px;left:70px;filter:blur(40px)"></div>
+  <div class="hero-left">
+    <div class="hero-badge"><span class="bdot"></span> ISO Certified · Global Exporter</div>
+    <h1>Precision Medical Devices<br>for a <span>Healthier World</span></h1>
+    <p class="hero-desc">Trusted manufacturer of IV Cannulae, Stop Cocks &amp; medical disposables — exported to 43+ countries with world-class quality standards.</p>
+    <div class="hero-btns">
+      <button class="btn-p" onclick="toggleDd()"><i class="ti ti-package" aria-hidden="true" style="font-size:13px"></i> Explore Products</button>
+      <button class="btn-s"><i class="ti ti-download" aria-hidden="true" style="font-size:13px"></i> Download Catalogue</button>
+    </div>
+    <div class="stats-row">
+      <div class="stat-item"><div class="snum" id="s1">0+</div><div class="slbl">Countries</div></div>
+      <div class="stat-item sdiv"><div class="snum" id="s2">0+</div><div class="slbl">Years Active</div></div>
+      <div class="stat-item sdiv"><div class="snum" id="s3">0</div><div class="slbl">Certifications</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <canvas class="hero-canvas" id="gc" width="250" height="265"></canvas>
+    <div class="pcards">
+      <div class="pc"><div class="scan"></div><div class="pc-ico b"><i class="ti ti-vaccine" aria-hidden="true" style="color:#4FC3F7"></i></div><div class="pc-ttl">IV Cannula</div><div class="pc-sub">Featured product</div><div class="pc-bar"><div class="pc-fill" style="width:80%;background:rgba(79,195,247,.7)"></div></div></div>
+      <div class="pc"><div class="scan" style="animation-delay:1s"></div><div class="pc-ico g"><i class="ti ti-adjustments-horizontal" aria-hidden="true" style="color:#64dc82"></i></div><div class="pc-ttl">Stop Cock</div><div class="pc-sub">OEM available</div><div class="pc-bar"><div class="pc-fill" style="width:65%;background:rgba(100,220,130,.7)"></div></div></div>
+      <div class="pc"><div class="scan" style="animation-delay:2s"></div><div class="pc-ico a"><i class="ti ti-droplet" aria-hidden="true" style="color:#FFB932"></i></div><div class="pc-ttl">Transfusion Set</div><div class="pc-sub">CE marked</div><div class="pc-bar"><div class="pc-fill" style="width:90%;background:rgba(255,185,50,.7)"></div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- TRUST BAR -->
+<div class="trust">
+  <div class="ti2"><i class="ti ti-rosette" aria-hidden="true"></i> ISO 13485</div>
+  <span class="tdot"></span>
+  <div class="ti2"><i class="ti ti-building-factory-2" aria-hidden="true"></i> GMP Compliant</div>
+  <span class="tdot"></span>
+  <div class="ti2"><i class="ti ti-world" aria-hidden="true"></i> 43+ Countries</div>
+  <span class="tdot"></span>
+  <div class="ti2"><i class="ti ti-shield-check" aria-hidden="true"></i> CE Marked</div>
+  <span class="tdot"></span>
+  <div class="ti2"><i class="ti ti-award" aria-hidden="true"></i> Class 10,000 Clean Room</div>
+</div>
+
+<!-- PRODUCTS SECTION -->
+<div class="sec">
+  <div class="sec-head">
+    <div><div class="sec-tag">Our Range</div><div class="sec-title">Featured Products</div></div>
+    <span class="view-all" onclick="toggleDd()">View All <i class="ti ti-arrow-right" aria-hidden="true"></i></span>
+  </div>
+  <div class="prod-grid">
+    <div class="prod-card" onclick="openProduct('ivc')">
+      <div class="prod-img-box bl"><img src="https://ilifemedica.com/wp-content/uploads/home-slider-iv-cannula-yellow-300x91.png" alt="IV Cannula" onerror="this.parentNode.innerHTML='💉'"></div>
+      <div class="prod-info"><h3>IV Cannula</h3><p>Precision-crafted for safe venous access. 8 sizes, 14G–26G.</p><span class="prod-ptag">Featured Product</span></div>
+    </div>
+    <div class="prod-card" onclick="openProduct('stopcock')">
+      <div class="prod-img-box gn"><img src="https://ilifemedica.com/wp-content/uploads/home-slider-3-way-stop-cock-blue.png" alt="Stop Cock" onerror="this.parentNode.innerHTML='🔬'"></div>
+      <div class="prod-info"><h3>Three Way Stop Cock</h3><p>Leak-proof, uniform bore. Withstands up to 10 bars pressure.</p><span class="prod-ptag">OEM Available</span></div>
+    </div>
+    <div class="prod-card" onclick="openProduct('transfusion')">
+      <div class="prod-img-box am"><img src="https://ilifemedica.com/wp-content/uploads/BT-Set.png" alt="Transfusion Set" onerror="this.parentNode.innerHTML='🩸'"></div>
+      <div class="prod-info"><h3>Transfusion Sets</h3><p>IV Set, BT Set & Burette Set. Sterile, pyrogen-free.</p><span class="prod-ptag">CE Marked</span></div>
+    </div>
+    <div class="prod-card" onclick="openProduct('stopcockext')">
+      <div class="prod-img-box pp" style="font-size:26px">🔗</div>
+      <div class="prod-info"><h3>Stop Cock + Extension Tube</h3><p>Kink-resistant PVC. Separates admin from insertion site.</p><span class="prod-ptag">OEM Available</span></div>
+    </div>
+    <div class="prod-card" onclick="openProduct('disposable')">
+      <div class="prod-img-box pk" style="font-size:26px">🧪</div>
+      <div class="prod-info"><h3>Disposable Tubes</h3><p>High chemical resistance PVC. Clean room manufactured.</p><span class="prod-ptag">Sterile</span></div>
+    </div>
+    <div class="prod-card" onclick="openProduct('scalpel')">
+      <div class="prod-img-box rd"><img src="https://ilifemedica.com/wp-content/uploads/WhatsApp-Image-2025-02-04-at-16.47.51-1024x1024.jpeg" alt="Scalpel" style="object-fit:cover" onerror="this.parentNode.innerHTML='🔪'"></div>
+      <div class="prod-info"><h3>Scalpel Blades</h3><p>Surgical grade stainless steel. Sterile, individually packed.</p><span class="prod-ptag">Surgical Grade</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- WHY US -->
+<div class="sec-alt">
+  <div style="text-align:center;margin-bottom:4px"><span style="display:inline-block;background:#EBF5FF;color:#0A2647;font-size:10px;padding:2px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.8px">Why Choose Us</span></div>
+  <div style="text-align:center"><div class="sec-title">World-Class Standards, Every Step</div></div>
+  <div class="why-grid">
+    <div class="why-card"><div class="why-ico"><i class="ti ti-building-factory-2" aria-hidden="true"></i></div><h4>State-of-the-Art Facility</h4><p>Class 10,000 clean rooms with Toshiba molding machines.</p></div>
+    <div class="why-card"><div class="why-ico"><i class="ti ti-rosette" aria-hidden="true"></i></div><h4>Certified Quality</h4><p>ISO 13485, CE Marking, and GMP compliance.</p></div>
+    <div class="why-card"><div class="why-ico"><i class="ti ti-world" aria-hidden="true"></i></div><h4>Global Reach</h4><p>Exporting to 43+ countries with prompt delivery.</p></div>
+    <div class="why-card"><div class="why-ico"><i class="ti ti-settings" aria-hidden="true"></i></div><h4>Custom OEM Services</h4><p>Flexible OEM solutions for specific market needs.</p></div>
+  </div>
+</div>
+
+<!-- CERTIFICATIONS -->
+<div class="cert">
+  <div class="cert-txt" style="flex:1"><h2>Globally Trusted Certifications</h2><p>iLife holds internationally recognized certifications ensuring our products meet the highest safety and quality benchmarks across all markets.</p></div>
+  <div class="cert-badges">
+    <div class="cert-badge"><div class="ci">🏅</div><div class="cn">ISO 13485</div><div>Medical QMS</div></div>
+    <div class="cert-badge"><div class="ci">🇪🇺</div><div class="cn">CE Marked</div><div>EU Compliance</div></div>
+    <div class="cert-badge"><div class="ci">⚕️</div><div class="cn">GMP</div><div>Good Mfg Practice</div></div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<div class="sec">
+  <div class="sec-head"><div><div class="sec-tag">Client Feedback</div><div class="sec-title">What Our Partners Say</div></div></div>
+  <div class="testi-grid">
+    <div class="testi-card"><div class="stars">★★★★★</div><p>"iLife's IV cannulae are consistently high quality. OEM service and delivery timelines are excellent. We've been sourcing from them for 5 years."</p><div class="reviewer"><div class="avatar">RK</div><div><div class="rev-n">Dr. R. Kumar</div><div class="rev-r">Procurement Head, Apollo Hospitals</div></div></div></div>
+    <div class="testi-card"><div class="stars">★★★★★</div><p>"Reliable supplier with CE-certified products. Their responsiveness and custom OEM capabilities have made them our preferred partner in South Asia."</p><div class="reviewer"><div class="avatar">MS</div><div><div class="rev-n">M. Schmidt</div><div class="rev-r">Medical Supplies Director, Germany</div></div></div></div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta"><div><h2>Ready to Partner with iLife Medica?</h2><p>Get a product catalogue or request a custom OEM quote today.</p></div><button class="btn-white"><i class="ti ti-mail" aria-hidden="true"></i> Get in Touch</button></div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div><div class="flogo">iLife <span>Medica</span></div><div class="fdesc">iLife Medical Devices Pvt Ltd — Global manufacturer of medical disposables. Corporate Office: Noida, India.</div><div class="social"><i class="ti ti-brand-facebook" aria-hidden="true"></i><i class="ti ti-brand-linkedin" aria-hidden="true"></i><i class="ti ti-brand-twitter" aria-hidden="true"></i><i class="ti ti-brand-youtube" aria-hidden="true"></i></div></div>
+    <div><h4>Products</h4><ul><li>IV Cannula</li><li>Three Way Stop Cock</li><li>Transfusion Sets</li><li>Scalpel Blades</li><li>Disposable Tubes</li></ul></div>
+    <div><h4>Company</h4><ul><li>About Us</li><li>Certifications</li><li>OEM Services</li><li>Events</li><li>Blog</li></ul></div>
+    <div><h4>Contact</h4><ul><li>📞 +91 120-3513911</li><li>✉️ care@ilifemedica.com</li><li>📍 Noida, India</li><li style="margin-top:4px;color:rgba(255,255,255,.45)">WhatsApp Available</li></ul></div>
+  </div>
+  <div class="footer-btm"><span>© 2025 iLife Medical Devices Pvt Ltd. All rights reserved.</span><span>Privacy Policy · Terms of Use</span></div>
+</footer>
+
+</div><!-- /site -->
+
+<!-- ── PRODUCT DETAIL MODAL ── -->
+<div class="prod-overlay" id="overlay" onclick="closeOverlay(event)">
+  <div class="prod-modal" id="modalContent"></div>
+</div>
+
+<script>
+const W=250,H=265;
+const canvas=document.getElementById('gc');
+const ctx=canvas.getContext('2d');
+let t=0;
+const pts=[];
+for(let i=0;i<20;i++) pts.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.1+.3,sp:Math.random()*.3+.1,dx:(Math.random()-.5)*.35,op:Math.random()*.4+.1,c:Math.random()>.5?'79,195,247':'100,180,255'});
+const nodes=[{a:0,d:72,s:4,c:'#4FC3F7',l:'India'},{a:72,d:72,s:3.5,c:'#64dc82',l:'EU'},{a:144,d:72,s:4,c:'#FFB932',l:'Africa'},{a:216,d:72,s:3.5,c:'#4FC3F7',l:'USA'},{a:288,d:72,s:4,c:'#c084fc',l:'Asia'}];
+function gp(n,cx,cy){const a=(n.a+t*14)*Math.PI/180;return{x:cx+Math.cos(a)*n.d,y:cy+Math.sin(a)*n.d*.36};}
+function drawGlobe(cx,cy,r){
+  const g=ctx.createRadialGradient(cx-r*.3,cy-r*.3,r*.1,cx,cy,r);
+  g.addColorStop(0,'#1A6B9E');g.addColorStop(.5,'#0A2647');g.addColorStop(1,'#050F1E');
+  ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.fillStyle=g;ctx.fill();
+  ctx.strokeStyle='rgba(79,195,247,.12)';ctx.lineWidth=.5;
+  for(let la=-80;la<=80;la+=20){const lat=la*Math.PI/180,yr=cy+Math.sin(lat)*r,xr=Math.cos(lat)*r;ctx.beginPath();ctx.ellipse(cx,yr,xr,xr*.17,0,0,Math.PI*2);ctx.stroke();}
+  for(let lo=0;lo<180;lo+=30){const ang=(lo+t*7)*Math.PI/180;ctx.beginPath();ctx.ellipse(cx,cy,Math.abs(Math.cos(ang))*r,r,ang,0,Math.PI*2);ctx.stroke();}
+  ctx.strokeStyle='rgba(79,195,247,.4)';ctx.lineWidth=1;ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.stroke();
+}
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  pts.forEach(p=>{p.y-=p.sp;p.x+=p.dx;if(p.y<0){p.y=H;p.x=Math.random()*W;}ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(${p.c},${p.op})`;ctx.fill();});
+  const cx=115,cy=133,r=54;
+  ctx.strokeStyle='rgba(79,195,247,.07)';ctx.lineWidth=.5;ctx.setLineDash([3,6]);
+  ctx.beginPath();ctx.ellipse(cx,cy,90,33,0,0,Math.PI*2);ctx.stroke();
+  ctx.setLineDash([]);
+  const np=nodes.map(n=>gp(n,cx,cy));
+  np.forEach((tp,i)=>{
+    ctx.strokeStyle=`rgba(79,195,247,${.05+Math.sin(t*1.5+i)*.05})`;ctx.lineWidth=.5;ctx.setLineDash([4,8]);
+    ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(tp.x,tp.y);ctx.stroke();ctx.setLineDash([]);
+    const pr=((t*.28+i*.5)%1);const bx=cx+(tp.x-cx)*pr,by=cy+(tp.y-cy)*pr;
+    ctx.beginPath();ctx.arc(bx,by,1.3,0,Math.PI*2);ctx.fillStyle=`rgba(79,195,247,${.5+Math.sin(t*2+i)*.3})`;ctx.fill();
+  });
+  drawGlobe(cx,cy,r);
+  nodes.forEach((nd,i)=>{
+    const pos=np[i];const gs=nd.s+1.2+Math.sin(t*2+i)*.7;
+    const grd=ctx.createRadialGradient(pos.x,pos.y,0,pos.x,pos.y,gs*2.5);
+    grd.addColorStop(0,nd.c+'99');grd.addColorStop(1,'transparent');
+    ctx.beginPath();ctx.arc(pos.x,pos.y,gs*2.5,0,Math.PI*2);ctx.fillStyle=grd;ctx.fill();
+    ctx.beginPath();ctx.arc(pos.x,pos.y,nd.s+Math.sin(t*2+i)*.6,0,Math.PI*2);ctx.fillStyle=nd.c;ctx.fill();
+    ctx.font='bold 7px sans-serif';ctx.fillStyle='rgba(255,255,255,.5)';ctx.textAlign='center';
+    ctx.fillText(nd.l,pos.x,pos.y-nd.s-3);
+  });
+  const cg=ctx.createRadialGradient(cx,cy,0,cx,cy,7);
+  cg.addColorStop(0,'#fff');cg.addColorStop(.4,'#4FC3F7');cg.addColorStop(1,'transparent');
+  ctx.beginPath();ctx.arc(cx,cy,4.5+Math.sin(t*3)*.7,0,Math.PI*2);ctx.fillStyle=cg;ctx.fill();
+  t+=.008;requestAnimationFrame(draw);
+}
+draw();
+
+function countUp(id,end,suf,dur){
+  const el=document.getElementById(id);let cur=0;const step=end/(dur/16);
+  const tm=setInterval(()=>{cur=Math.min(cur+step,end);el.textContent=Math.round(cur)+suf;if(cur>=end)clearInterval(tm);},16);
+}
+setTimeout(()=>{countUp('s1',43,'+',1600);countUp('s2',15,'+',1200);countUp('s3',5,'',1000);},300);
+
+let ddOpen=false;
+function toggleDd(){
+  ddOpen=!ddOpen;
+  document.getElementById('dropdown').classList.toggle('dopen',ddOpen);
+  document.getElementById('prodBtn').classList.toggle('pactive',ddOpen);
+}
+document.addEventListener('click',function(e){
+  if(ddOpen&&!document.getElementById('prodNav').contains(e.target)){
+    ddOpen=false;
+    document.getElementById('dropdown').classList.remove('dopen');
+    document.getElementById('prodBtn').classList.remove('pactive');
+  }
+});
+
+const PRODUCTS={
+  ivc:{
+    pill:'Featured Product',pillIcon:'ti-award',bg:'#0A2647',
+    title:'Intravenous Cannula (IV Cannula)',
+    desc:'Precision-engineered for safe venous access. 8 sizes from 14G to 26G with multiple catheter variants for every clinical need.',
+    img:'https://ilifemedica.com/wp-content/uploads/home-slider-iv-cannula-yellow-300x91.png',
+    gallery:['https://ilifemedica.com/wp-content/uploads/IVC-All.jpg','https://ilifemedica.com/wp-content/uploads/WhatsApp-Image-2026-02-24-at-11.30.28-AM-300x225.jpeg','https://ilifemedica.com/wp-content/uploads/WhatsApp-Image-2026-02-24-at-11.21.15-AM-1-300x225.jpeg','https://ilifemedica.com/wp-content/uploads/IVC-Neonates-26G.jpg','https://ilifemedica.com/wp-content/uploads/IVC-Without-WingPort.png'],
+    features:[
+      {ico:'ti-angle',bg:'#EBF5FF',tc:'#0A2647',t:'6° Wing Angle',d:'Flexible wings at 6° for better placement & secure fixation on patient skin.'},
+      {ico:'ti-needle',bg:'#EBF5FF',tc:'#0A2647',t:'Japanese Triple-Cut Needle',d:'Triple facetted back cut & highly polished needle reduces penetration force.'},
+      {ico:'ti-eye',bg:'#EBF5FF',tc:'#0A2647',t:'Transparent Flash Chamber',d:'Clear chamber allows instant visual confirmation of successful venipuncture.'},
+      {ico:'ti-palette',bg:'#EBF5FF',tc:'#0A2647',t:'Color-Coded Port',d:'Injection port color coded by gauge size for immediate bedside identification.'},
+      {ico:'ti-shield-check',bg:'#EBF5FF',tc:'#0A2647',t:'Kink-Resistant Catheter',d:'Double tapered, bevelled & siliconized tip minimizes trauma during venipuncture.'},
+      {ico:'ti-lock',bg:'#EBF5FF',tc:'#0A2647',t:'Non-Return Silicon Valve',d:'Color-coded injection port with non-return valve for intermittent medication.'},
+    ],
+    sizes:[
+      {dot:'#F97316',name:'Orange',g:'14G × 1¾″',od:'2.10 mm',len:'45 mm',fr:'270 ml/min'},
+      {dot:'#9CA3AF',name:'Grey',g:'16G × 1¾″',od:'1.70 mm',len:'45 mm',fr:'180 ml/min'},
+      {dot:'#E5E7EB',name:'White',g:'17G × 1¾″',od:'1.50 mm',len:'45 mm',fr:'125 ml/min'},
+      {dot:'#22C55E',name:'Green',g:'18G × 1¾″',od:'1.30 mm',len:'45 mm',fr:'80 ml/min'},
+      {dot:'#EC4899',name:'Pink',g:'20G × 1¼″',od:'1.10 mm',len:'32 mm',fr:'54 ml/min'},
+      {dot:'#3B82F6',name:'Blue',g:'22G × 1″',od:'0.90 mm',len:'25 mm',fr:'33 ml/min'},
+      {dot:'#EAB308',name:'Yellow',g:'24G × ¾″',od:'0.70 mm',len:'19 mm',fr:'20 ml/min'},
+      {dot:'#A855F7',name:'Violet',g:'26G × ⅝″',od:'0.60 mm',len:'16 mm',fr:'19 ml/min'},
+    ],
+    variants:[
+      {img:'',n:'OneFlon',r:'With wings & port',ico:'ti-vaccine',c:'#4FC3F7'},
+      {img:'',n:'OneCan',r:'Wings, no port',ico:'ti-vaccine',c:'#64DC82'},
+      {img:'',n:'SoftCathe',r:'Suturable wings',ico:'ti-vaccine',c:'#FFB932'},
+      {img:'',n:'NanoCathe',r:'Neonates 24G–26G',ico:'ti-vaccine',c:'#A855F7'},
+      {img:'',n:'Safety Range',r:'Needle protection',ico:'ti-vaccine',c:'#EC4899'},
+      {img:'',n:'OneOn',r:'No wings, no port',ico:'ti-vaccine',c:'#EF4444'},
+    ],
+    benefits:['8 sizes from 14G to 26G available','OEM & bulk orders — 50/100 per box','25+ brand names manufactured','Radiopaque or transparent catheter options','FEP or PTFE catheter material','Custom blister or tyvek paper packaging'],
+    enqNote:'50/100 per box · 1000/2000 per carton · OEM & bulk welcome'
+  },
+  stopcock:{
+    pill:'Fluid Management',pillIcon:'ti-settings',bg:'#0A2647',
+    title:'Three Way Stop Cock',
+    desc:'Precision-built stop cock with smooth 360° tap rotation. Uniform bore ensures maximum infusion flow. Withstands up to 10 bars pressure.',
+    img:'https://ilifemedica.com/wp-content/uploads/home-slider-3-way-stop-cock-blue.png',
+    gallery:['https://ilifemedica.com/wp-content/uploads/home-slider-3-way-stop-cock-blue.png','https://ilifemedica.com/wp-content/uploads/home-slider-3-way-stop-cock-white.png','https://ilifemedica.com/wp-content/uploads/home-slider-3-way-stop-cock-red.png','https://ilifemedica.com/wp-content/uploads/WhatsApp-Image-2026-03-26-at-5.10.50-PM.jpeg'],
+    features:[
+      {ico:'ti-rotate-clockwise',bg:'#E4F8ED',tc:'#0A4A1E',t:'Smooth Tap Rotation',d:'360° smooth rotation for precise fluid direction control in IV therapy.'},
+      {ico:'ti-arrows-right-left',bg:'#E4F8ED',tc:'#0A4A1E',t:'Uniform Bore',d:'Uniform bore throughout ensures maximum infusion flow and minimum turbulence.'},
+      {ico:'ti-shield-check',bg:'#E4F8ED',tc:'#0A4A1E',t:'Leak-Proof Body',d:'Withstands pressure up to 10 bars under normal clinical conditions.'},
+      {ico:'ti-link',bg:'#E4F8ED',tc:'#0A4A1E',t:'Screw Luer Lock',d:'6% luer-taper ensures safe, secure connection to any standard luer system.'},
+      {ico:'ti-droplet-off',bg:'#E4F8ED',tc:'#0A4A1E',t:'EO Sterilized',d:'Individually packed, single-use only to reduce infection risk and maintain hygiene.'},
+      {ico:'ti-palette',bg:'#E4F8ED',tc:'#0A4A1E',t:'Color-Coded Taps',d:'Red for arterial, Blue for venous line — immediate identification without confusion.'},
+    ],
+    types:[
+      {img:'https://ilifemedica.com/wp-content/uploads/home-slider-3-way-stop-cock-blue.png',n:'Blue Tap',r:'REF: 902.0710'},
+      {img:'https://ilifemedica.com/wp-content/uploads/home-slider-3-way-stop-cock-white.png',n:'White Tap',r:'REF: 902.0720'},
+      {img:'https://ilifemedica.com/wp-content/uploads/home-slider-3-way-stop-cock-red.png',n:'Red Tap',r:'REF: 902.0730'},
+    ],
+    benefits:['Compatible with all standard IV systems & syringes','Regular or lipid-resistant options available','50 per box · 1000 per carton','OEM custom packaging available','EO sterilized — single-use only','Variant: Stop Cock with Extension Tube'],
+    enqNote:'Regular & lipid-resistant versions · 50 per box · OEM welcome'
+  },
+  stopcockext:{
+    pill:'Extended Access',pillIcon:'ti-git-branch',bg:'#144272',
+    title:'Three Way Stop Cock with Extension Tube',
+    desc:'Stop cock integrated with kink-resistant PVC extension tube. Perfect for drug administration through additional lines, separate from insertion site.',
+    img:'',
+    gallery:[],
+    features:[
+      {ico:'ti-git-branch',bg:'#FFF3E0',tc:'#7A3800',t:'Integrated Extension Tube',d:'Three Way Stop Cock with kink-resistant PVC tubing for additional line access.'},
+      {ico:'ti-link',bg:'#FFF3E0',tc:'#7A3800',t:'Dual Luer Lock',d:'Male luer lock at one end, female luer lock at the other for secure connections.'},
+      {ico:'ti-palette',bg:'#FFF3E0',tc:'#7A3800',t:'Color-Coded Taps',d:'Red and blue taps for arterial and venous line identification with or without rotation.'},
+      {ico:'ti-shield-check',bg:'#FFF3E0',tc:'#7A3800',t:'Kink-Resistant PVC',d:'Best suited to separate drug administration from insertion site, reducing contamination.'},
+    ],
+    benefits:['Facilitates drug administration through additional lines','Separates administration from insertion site','Screw luer lock & cap male for secure connection','EO sterilized, single-use, individually packed','Available with or without rotation lock','OEM & bulk orders available'],
+    enqNote:'OEM and bulk orders available — contact us for pricing'
+  },
+  transfusion:{
+    pill:'CE Marked',pillIcon:'ti-droplet',bg:'#6D1A3A',
+    title:'Transfusion Sets',
+    desc:'Complete range: IV Infusion Sets, Blood Transfusion Sets and Burette Sets — all sterile, pyrogen-free and designed for precise fluid administration.',
+    img:'https://ilifemedica.com/wp-content/uploads/IV-Set.png',
+    gallery:['https://ilifemedica.com/wp-content/uploads/IV-Set.png','https://ilifemedica.com/wp-content/uploads/BT-Set.png','https://ilifemedica.com/wp-content/uploads/Burette-Set.png'],
+    features:[
+      {ico:'ti-droplet',bg:'#FBEAF0',tc:'#7A1A3A',t:'IV Set (Infusion Set)',d:'Roller clamp, sharp vented/non-vented spike, bacteria barrier hydrophobic filter in drip chamber.'},
+      {ico:'ti-heart',bg:'#FBEAF0',tc:'#7A1A3A',t:'BT Set (Blood Transfusion)',d:'Designed for blood & blood components. 200-micron filter mesh. Single or double drip chamber.'},
+      {ico:'ti-ruler',bg:'#FBEAF0',tc:'#7A1A3A',t:'Burette Set',d:'Calibrated PVC drip chamber for precise volumes. Auto shut-off valve prevents air trapping.'},
+      {ico:'ti-adjustments',bg:'#FBEAF0',tc:'#7A1A3A',t:'Roller Clamp Flow Control',d:'Specially designed roller clamp for precise adjustment of infusion rate across all sets.'},
+      {ico:'ti-shield-check',bg:'#FBEAF0',tc:'#7A1A3A',t:'Bacteria-Proof Filter',d:'Superior quality latex tube for self-sealing with bacteria barrier hydrophobic filter.'},
+      {ico:'ti-settings-2',bg:'#FBEAF0',tc:'#7A1A3A',t:'Multiple Options',d:'Y injection site, latex bulb, luer slip, with/without air-vent, DEHP free tubing available.'},
+    ],
+    types:[
+      {img:'https://ilifemedica.com/wp-content/uploads/IV-Set.png',n:'IV Set',r:'Infusion Set'},
+      {img:'https://ilifemedica.com/wp-content/uploads/BT-Set.png',n:'BT Set',r:'Blood Transfusion'},
+      {img:'https://ilifemedica.com/wp-content/uploads/Burette-Set.png',n:'Burette Set',r:'Precise Volume'},
+    ],
+    benefits:['All sets ETO sterilized & individually packed','Non-toxic & pyrogen-free materials','DEHP-free tubing options on request','CE marked & internationally compliant','OEM & bulk orders available','Pouch or blister paper packing options'],
+    enqNote:'IV Sets, BT Sets & Burette Sets · OEM & bulk orders welcome'
+  },
+  disposable:{
+    pill:'High Purity',pillIcon:'ti-test-pipe',bg:'#26215C',
+    title:'Disposable Tubes',
+    desc:'High chemical resistance PVC disposable tubes for medical and laboratory use. Manufactured in Class 10,000 clean room facilities to international quality standards.',
+    img:'',
+    gallery:[],
+    features:[
+      {ico:'ti-flask',bg:'#EEEDFE',tc:'#26215C',t:'High Chemical Resistance',d:'PVC material with exceptional chemical resistance for safe use with diverse medical fluids.'},
+      {ico:'ti-shield-check',bg:'#EEEDFE',tc:'#26215C',t:'Sterile & Safe',d:'ETO sterilized, non-toxic, pyrogen-free for maximum patient safety.'},
+      {ico:'ti-building-factory-2',bg:'#EEEDFE',tc:'#26215C',t:'Clean Room Manufactured',d:'Produced in Class 10,000 clean rooms with Toshiba precision molding machines.'},
+      {ico:'ti-settings',bg:'#EEEDFE',tc:'#26215C',t:'OEM Available',d:'Custom specifications, branding and packaging available for global distributors.'},
+    ],
+    benefits:['IV fluid administration & blood transfusion use','Connecting infusion sets to stop cocks','ICU pressure monitoring lines','Laboratory sample collection & transfer','Custom lengths & diameters available','OEM branding & packaging available'],
+    enqNote:'Custom lengths, diameters & OEM packaging available'
+  },
+  scalpel:{
+    pill:'Surgical Grade',pillIcon:'ti-cut',bg:'#7A1A1A',
+    title:'Scalpel Blades',
+    desc:'Precision-crafted from high-grade stainless steel. Sterile, individually packed and available in multiple sizes & shapes for every surgical application.',
+    img:'https://ilifemedica.com/wp-content/uploads/WhatsApp-Image-2025-02-04-at-16.47.37-1024x739.jpeg',
+    gallery:['https://ilifemedica.com/wp-content/uploads/WhatsApp-Image-2025-02-04-at-16.47.37-1024x739.jpeg','https://ilifemedica.com/wp-content/uploads/WhatsApp-Image-2025-02-04-at-16.47.51-1024x1024.jpeg'],
+    features:[
+      {ico:'ti-cut',bg:'#FCEBEB',tc:'#7A1A1A',t:'High-Grade Stainless Steel',d:'Superior AISI stainless steel ensures durability, corrosion resistance and ultra-sharp edge.'},
+      {ico:'ti-package',bg:'#FCEBEB',tc:'#7A1A1A',t:'Sterile & Ready to Use',d:'Individually packed for maximum hygiene. ETO sterilized, single-use only.'},
+      {ico:'ti-focus',bg:'#FCEBEB',tc:'#7A1A1A',t:'Sharp & Precise Edge',d:'Designed for smooth, accurate incisions with minimal tissue trauma.'},
+      {ico:'ti-layers',bg:'#FCEBEB',tc:'#7A1A1A',t:'Multiple Sizes & Shapes',d:'Various configurations for diverse surgical, dermatological and laboratory needs.'},
+    ],
+    benefits:['General Surgery & Orthopaedic Procedures','Dermatology — skin incisions & biopsies','Veterinary Surgeries','Laboratory & Autopsy Applications','Meets international medical standards','Bulk & OEM orders available'],
+    enqNote:'Bulk orders & OEM services available · Meets international standards'
+  }
+};
+
+function openProduct(id){
+  ddOpen=false;
+  document.getElementById('dropdown').classList.remove('dopen');
+  document.getElementById('prodBtn').classList.remove('pactive');
+  const p=PRODUCTS[id];
+  if(!p) return;
+  let galHtml=p.gallery.length?`<div class="mlabel"><i class="ti ti-photo" aria-hidden="true"></i> Product Images</div><div class="gal">${p.gallery.map(u=>`<img src="${u}" alt="product" onerror="this.style.display='none'">`).join('')}</div>`:'';
+  let sizesHtml=p.sizes?`<div class="mlabel"><i class="ti ti-table" aria-hidden="true"></i> Sizes & Specifications</div><table class="stbl"><thead><tr><th>Color</th><th>Gauge</th><th>Catheter OD</th><th>Length</th><th>Flow Rate</th></tr></thead><tbody>${p.sizes.map(s=>`<tr><td><span class="cdot" style="background:${s.dot};border:${s.dot==='#E5E7EB'?'.5px solid #ccc':'none'}"></span>${s.name}</td><td>${s.g}</td><td>${s.od}</td><td>${s.len}</td><td>${s.fr}</td></tr>`).join('')}</tbody></table>`:'';
+  let typesHtml=(p.types||p.variants)?`<div class="mlabel"><i class="ti ti-layers" aria-hidden="true"></i> ${p.types?'Available Types':'Variants'}</div><div class="typ-g">${(p.types||p.variants).map(v=>v.img?`<div class="tcard"><img src="${v.img}" alt="${v.n}" onerror="this.style.display='none'"><div class="tc-n">${v.n}</div><div class="tc-r">${v.r}</div></div>`:`<div class="tcard"><div style="height:48px;display:flex;align-items:center;justify-content:center"><i class="ti ${v.ico}" style="font-size:24px;color:${v.c}" aria-hidden="true"></i></div><div class="tc-n">${v.n}</div><div class="tc-r">${v.r}</div></div>`).join('')}</div>`:'';
+  document.getElementById('modalContent').innerHTML=`
+    <button class="modal-close" onclick="closeOverlay()"><i class="ti ti-x" aria-hidden="true"></i></button>
+    <div class="prod-hero-m" style="background:${p.bg}">
+      <div class="phtxt">
+        <div class="ph-pill"><i class="ti ${p.pillIcon}" aria-hidden="true"></i> ${p.pill}</div>
+        <h2>${p.title}</h2>
+        <p class="pdesc">${p.desc}</p>
+      </div>
+      ${p.img?`<div class="ph-img"><img src="${p.img}" alt="${p.title}" onerror="this.style.display='none'"></div>`:`<div class="ph-img"><i class="ti ${p.pillIcon}" style="font-size:36px;color:rgba(255,255,255,.5)" aria-hidden="true"></i></div>`}
+    </div>
+    <div class="modal-body">
+      ${galHtml}
+      <div class="mlabel"><i class="ti ti-star" aria-hidden="true"></i> Key Features</div>
+      <div class="feat-g">${p.features.map(f=>`<div class="fcard"><div class="fico" style="background:${f.bg}"><i class="ti ${f.ico}" aria-hidden="true" style="color:${f.tc};font-size:12px"></i></div><div><h4>${f.t}</h4><p>${f.d}</p></div></div>`).join('')}</div>
+      ${sizesHtml}
+      ${typesHtml}
+      <div class="mlabel"><i class="ti ti-check" aria-hidden="true"></i> Benefits</div>
+      <div class="ben-g">${p.benefits.map(b=>`<div class="ben"><i class="ti ti-circle-check" aria-hidden="true"></i>${b}</div>`).join('')}</div>
+      <div class="enq-strip">
+        <div><strong>Interested in ${p.title}?</strong><p>${p.enqNote}</p></div>
+        <div class="enq-btns"><button class="btn-enq"><i class="ti ti-mail" aria-hidden="true"></i> Enquire Now</button><button class="btn-wa"><i class="ti ti-brand-whatsapp" aria-hidden="true"></i> WhatsApp</button></div>
+      </div>
+    </div>`;
+  document.getElementById('overlay').classList.add('popen');
+}
+
+function closeOverlay(e){
+  if(!e||e.target===document.getElementById('overlay')){
+    document.getElementById('overlay').classList.remove('popen');
+  }
+}
+</script>
